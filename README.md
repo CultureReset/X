@@ -1,3 +1,24 @@
+# This repo
+
+Two independent things live here, from two different approaches to the same
+original ask ("rebuild something like Grok Bot / Cursor"):
+
+- **This directory (repo root)** — **BotForge**, a hosted chat-agent SaaS
+  built from scratch (Next.js + AI SDK). See below.
+- **[`grok-build/`](grok-build/)** — a fork of xAI's actual open-source
+  coding-agent CLI (`grok`, Apache-2.0), imported as a real starting point
+  to build a Cursor-like terminal agent on top of, rather than an
+  equivalent written from nothing. See
+  [`grok-build/FORK_NOTICE.md`](grok-build/FORK_NOTICE.md).
+- **[`grok-build-plugin-cc/`](grok-build-plugin-cc/)** — a fork of xAI's
+  Claude Code ↔ Grok Build bridge plugin (Apache-2.0). See
+  [`grok-build-plugin-cc/FORK_NOTICE.md`](grok-build-plugin-cc/FORK_NOTICE.md).
+
+These are not integrated with each other yet — pick a direction (or keep
+both) before investing further in either.
+
+---
+
 # BotForge
 
 Your own bot platform, built from first principles instead of on top of Grok
