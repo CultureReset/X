@@ -63,6 +63,7 @@ there's no separate admin step), and create your first bot.
 - **Tools** (`src/lib/ai/tools`) — `webSearch`, `fetchUrl`, `remember` (writes to the bot's long-term memory), `sendEmail` (a deliberately unimplemented integration point, gated behind human approval)
 - **Approvals** — any tool marked sensitive pauses the run and renders an Approve/Deny UI in the chat before it executes ([AI SDK tool approvals](https://ai-sdk.dev/docs/agents/tool-approvals))
 - **Memory** — a simple per-bot key/value store the `remember` tool writes to and that gets folded back into the system prompt on every run
+- **Catalog** (`/catalog`) — a runtime-neutral plugin/MCP directory: one listing can offer install targets for MCP, grok-build, Claude Code, and opencode at once, so browsing isn't locked to one agent ecosystem. Self-serve publishing, honest "unverified by default" trust labeling. See [docs/CATALOG.md](docs/CATALOG.md). Not yet wired into BotForge's own bots — see the roadmap.
 
 ## Scripts
 

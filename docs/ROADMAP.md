@@ -47,17 +47,39 @@ exists — e.g. a lightweight message bus between agent threads, with the
 same tool-approval gate applying to inter-bot actions that have side
 effects.
 
-## Long-term: marketplace / plugins
+## Catalog (built)
 
-The "x.ai/marketplace and plugins" half of the request. Once there's more
-than one real tool integration, the natural shape is: a tool becomes a
-package with a manifest (name, description, input schema, which provider(s)
-it needs credentials for, whether it's sensitive-by-default), bots pick
-tools from an installed set rather than a hardcoded `AVAILABLE_TOOLS` array
-(`src/lib/db/schema.ts`), and a registry (could start as just a curated
-JSON file, later a real submission/review flow) lets third parties publish
-new ones. This is explicitly last because it's the least valuable thing to
-build before there are tools worth putting in a marketplace.
+A runtime-neutral plugin/MCP catalog now exists — `/catalog`, schema in
+`src/lib/db/schema.ts` (`catalogEntries` / `catalogRuntimeTargets`), format
+and rationale in [`docs/CATALOG.md`](CATALOG.md). Deliberately *not* another
+vendor-locked store: one entry can list install targets for MCP, grok-build,
+Claude Code, and opencode simultaneously, and browsing/searching doesn't
+require picking a runtime first.
+
+What's next for it, in order:
+
+1. **BotForge bots should be able to consume the catalog directly.** Right
+   now a bot's tools come from the hardcoded `AVAILABLE_TOOLS` array in
+   `src/lib/db/schema.ts` (`webSearch`, `fetchUrl`, `remember`, `sendEmail`).
+   Teaching `src/lib/ai/tools/index.ts` to also load an arbitrary MCP server
+   at runtime (the AI SDK supports MCP clients as a tool source) and letting
+   a bot's config reference a `catalogEntries` row instead of only a
+   built-in tool key is what makes "attach any catalog plugin to any of your
+   builds" concretely true for at least one build, not just a claim.
+2. **Trust/verification.** `catalogEntries.verificationStatus` and
+   `verificationNotes` exist in the schema but nothing sets them to
+   `verified` yet — there's no reviewer role or scanning pipeline. This is
+   the actual differentiator from a vendor's own store (see docs/CATALOG.md)
+   and the highest-value next investment: static analysis of what an MCP
+   server actually does (network destinations, filesystem/credential
+   access) before a listing can carry a Verified badge, plus a real
+   moderation path for `flagged`.
+3. **Cross-ecosystem ingestion.** Submission is manual/self-serve today.
+   Once the catalog has real users, indexing (linking to, not copying —
+   see the licensing note in `grok-build/FORK_NOTICE.md` for why that
+   distinction matters) entries from other public registries as they
+   publish machine-readable listings would grow the catalog without
+   waiting on individual submissions.
 
 ## Smaller items
 
